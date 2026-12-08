@@ -1,391 +1,103 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABSYX NETWORK</title>
-<meta name="description" content="ABSYX NETWORK Minecraft sunucusuna katıl! Kendi hikâyeni yaz.">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>abysxs | Minecraft Sunucusu</title>
+<meta name="claude:search" content="Kırmızı temalı bir Minecraft sunucu tanıtım sitesi. Sunucu IP adresini kopyalama, kurucu ekip, açık destek ekibi alımları ve Discord bağlantısı bulunur. Koyu zeminde kırmızı vurgular kullanır; bir oyun topluluğu açılış sayfasına benzer.">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    background: #080b09;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-:root {
-    --red: #ff3030;
-    --green: #00e676;
-    --dark: #101713;
-}
-
-nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    padding: 18px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(5,10,7,.95);
-    border-bottom: 1px solid #173323;
-    z-index: 10;
-}
-
-.logo {
-    color: var(--green);
-    font-size: 24px;
-    font-weight: 900;
-    text-decoration: none;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 22px;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: var(--green);
-}
-
-.hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 120px 20px 70px;
-    background: radial-gradient(ellipse at center, #14251a 0%, #080b09 70%);
-}
-
-.hero img {
-    width: 125px;
-    height: 125px;
-    object-fit: contain;
-    margin-bottom: 25px;
-}
-
-.hero small {
-    color: var(--red);
-    font-weight: bold;
-    letter-spacing: 5px;
-}
-
-.hero h1 {
-    font-size: clamp(38px, 7vw, 75px);
-    margin: 15px 0;
-}
-
-.hero h1 span {
-    color: var(--green);
-}
-
-.hero p {
-    color: #aaa;
-    font-size: 19px;
-    margin-bottom: 30px;
-}
-
-.ip-button {
-    background: var(--red);
-    color: white;
-    border: 2px solid var(--green);
-    padding: 17px 30px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 17px;
-    font-weight: bold;
-    transition: .2s;
-}
-
-.ip-button:hover {
-    background: var(--green);
-    color: black;
-    transform: scale(1.04);
-}
-
-.hint {
-    color: #888;
-    font-size: 12px;
-    margin-top: 12px;
-}
-
-section {
-    padding: 90px 8%;
-    text-align: center;
-}
-
-.section-title {
-    font-size: 32px;
-    margin-bottom: 45px;
-}
-
-.section-title span {
-    color: var(--green);
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 22px;
-}
-
-.card {
-    background: var(--dark);
-    border: 1px solid #203d2b;
-    border-radius: 12px;
-    padding: 30px 20px;
-    transition: .25s;
-}
-
-.card:hover {
-    border-color: var(--green);
-    transform: translateY(-6px);
-}
-
-.card .symbol {
-    font-size: 35px;
-    margin-bottom: 15px;
-}
-
-.card h3 {
-    color: var(--green);
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: #aaa;
-    line-height: 1.6;
-}
-
-.community {
-    background: #0e1711;
-}
-
-.community p {
-    color: #bbb;
-    line-height: 2;
-}
-
-.team-card img {
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid var(--green);
-    margin-bottom: 15px;
-}
-
-.team-card h3 {
-    color: white;
-}
-
-.team-card .rank {
-    color: var(--red);
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-.join {
-    background: #0e1711;
-}
-
-.join-box {
-    max-width: 600px;
-    margin: auto;
-    padding: 35px;
-    background: var(--dark);
-    border: 1px solid var(--green);
-    border-radius: 12px;
-}
-
-.join-box h3 {
-    color: var(--green);
-    margin-bottom: 20px;
-}
-
-.join-box p {
-    margin: 12px;
-    color: #ccc;
-}
-
-.join-box strong {
-    color: var(--red);
-}
-
-footer {
-    text-align: center;
-    padding: 30px;
-    color: #777;
-    border-top: 1px solid #203d2b;
-}
-
-footer span {
-    color: var(--green);
-}
-
-@media(max-width: 650px) {
-    nav {
-        padding: 15px 5%;
-        flex-direction: column;
-        gap: 13px;
-    }
-
-    nav a {
-        margin: 0 7px;
-        font-size: 13px;
-    }
-
-    section {
-        padding: 70px 5%;
-    }
-
-    .hero {
-        padding-top: 150px;
-    }
-}
+:root{--bg:#0b0708;--surface:#170d0f;--line:#3a1519;--text:#f5eaea;--muted:#b9a0a3;--red:#e11d2e;--red2:#ff4d5a;--glow:rgba(225,29,46,.35);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff6f6;--surface:#ffffff;--line:#f1c4c8;--text:#2a0c0f;--muted:#7a4a50;--glow:rgba(225,29,46,.2);color-scheme:light}}
+:root[data-theme="dark"]{--bg:#0b0708;--surface:#170d0f;--line:#3a1519;--text:#f5eaea;--muted:#b9a0a3}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:.5px}.logo b{color:var(--red)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.95rem;color:var(--muted)}
+nav ul a:hover{color:var(--red2)}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;padding:12px 24px;border-radius:10px;background:var(--red);color:#fff;box-shadow:0 6px 24px var(--glow);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:var(--red2)}
+.btn.ghost{background:transparent;border:1.5px solid var(--red);color:var(--text);box-shadow:none}
+.hero{text-align:center;padding:90px 0 70px;background:radial-gradient(ellipse at 50% 0,var(--glow),transparent 65%)}
+.tag{display:inline-block;padding:5px 14px;border:1px solid var(--line);border-radius:99px;font-size:.85rem;color:var(--red2);background:var(--surface)}
+h1{font-size:clamp(2.4rem,8vw,4.6rem);line-height:1.05;margin:20px 0 14px;font-weight:900}
+h1 span{color:var(--red)}
+.hero p{max-width:560px;margin:0 auto 28px;color:var(--muted);font-size:1.08rem}
+.ip{display:inline-flex;align-items:center;gap:12px;margin:0 8px 12px;padding:10px 10px 10px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-family:ui-monospace,Menlo,Consolas,monospace}
+.ip button{padding:8px 16px;border-radius:8px}
+section{padding:64px 0}
+h2{font-size:2rem;margin:0 0 8px}h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--red);margin-top:10px}
+.sub{color:var(--muted);margin:0 0 32px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--red);transform:translateY(-4px)}
+.card h3{margin:10px 0 6px}.card p{margin:0;color:var(--muted);font-size:.95rem}
+.ico{font-size:1.8rem}
+.av{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-size:1.7rem;font-weight:900;background:linear-gradient(135deg,var(--red),#7a0b15);color:#fff;box-shadow:0 6px 20px var(--glow)}
+.role{display:inline-block;margin-top:8px;font-size:.8rem;padding:3px 10px;border-radius:99px;background:var(--glow);color:var(--red2);font-weight:700}
+.open{border:1.5px solid var(--red);border-radius:18px;padding:32px;background:linear-gradient(135deg,var(--surface),var(--glow));text-align:center}
+.open .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2ecc71;margin-right:8px;box-shadow:0 0 10px #2ecc71}
+.open ul{list-style:none;padding:0;margin:18px 0 24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.open li{padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
+@media(max-width:640px){nav ul{display:none}.hero{padding:60px 0 50px}}
 </style>
 </head>
-
 <body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#top">abys<b>xs</b></a>
+<ul><li><a href="#ozellikler">Özellikler</a></li><li><a href="#kurucular">Kurucular</a></li><li><a href="#destek">Destek Ekibi</a></li></ul>
+<a class="btn" href="https://discord.gg/PNDkcYVYKs" target="_blank" rel="noopener">Discord</a>
+</nav></div></header>
 
-<nav>
-    <a href="#" class="logo">ABSYX</a>
-    <div>
-        <a href="#features">Özellikler</a>
-        <a href="#community">Topluluk</a>
-        <a href="#team">Yönetim</a>
-        <a href="#join">Katıl</a>
-    </div>
-</nav>
+<main id="top">
+<div class="hero"><div class="wrap">
+<span class="tag">● Sunucu aktif</span>
+<h1>Efsanenin <span>Başladığı</span> Yer</h1>
+<p>Rekabetçi, akıcı ve topluluk odaklı Minecraft deneyimi. Hemen katıl, kendi hikâyeni yaz.</p>
+<div class="ip"><span id="ipt">dismissed-affirmative.tun.ply.gg</span><button class="btn" id="cp">Kopyala</button></div>
+<a class="btn ghost" href="https://discord.gg/PNDkcYVYKs" target="_blank" rel="noopener">Discord’a Katıl</a>
+<p style="margin:22px auto 0;font-size:.95rem">Desteklenen sürümler: <b style="color:var(--red2)">1.21.4 – 1.26.2</b></p>
+</div></div>
 
-<header class="hero">
-    <img src="media/logo.png" alt="ABSYX Logo">
-    <small>WELCOME TO</small>
-    <h1>ABSYX <span>NETWORK</span></h1>
-    <p>Kendi hikâyeni yaz!</p>
+<section id="ozellikler"><div class="wrap">
+<h2>Neden abysxs?</h2><p class="sub">Oyuncular için, oyuncular tarafından geliştirildi.</p>
+<div class="grid">
+<div class="card"><div class="ico">⚔️</div><h3>Rekabetçi Oyun</h3><p>Dengeli modlar, adil kurallar ve ödüllü etkinlikler.</p></div>
+<div class="card"><div class="ico">⚡</div><h3>Düşük Gecikme</h3><p>Güçlü altyapı ile lag’sız, kesintisiz oyun keyfi.</p></div>
+<div class="card"><div class="ico">🛡️</div><h3>Güvenli Ortam</h3><p>Aktif yetkili ekip ve hile korumasıyla temiz sunucu.</p></div>
+<div class="card"><div class="ico">👥</div><h3>Güçlü Topluluk</h3><p>Discord’da birlikte oynayacağın yüzlerce oyuncu.</p></div>
+</div></div></section>
 
-    <button class="ip-button" onclick="copyIP()">
-        dismissed-affirmative.tun.ply.gg
-    </button>
+<section id="kurucular"><div class="wrap">
+<h2>Kurucularımız</h2><p class="sub">abysxs’i hayata geçiren ekip.</p>
+<div class="grid">
+<div class="card"><div class="av">X</div><h3>xsezaiprox123</h3><p>Sunucunun kurucusu.</p><span class="role">Kurucu</span></div>
+<div class="card"><div class="av">X</div><h3>xemirprox1</h3><p>Sunucunun kurucusu.</p><span class="role">Kurucu</span></div>
+</div></div></section>
 
-    <div class="hint" id="copyText">IP'Yİ KOPYALAMAK İÇİN TIKLA</div>
-</header>
+<section id="destek"><div class="wrap">
+<h2>Destek Ekibi</h2><p class="sub">Ekibimize katılmak ister misin?</p>
+<div class="open">
+<h3 style="margin:0;font-size:1.5rem"><span class="dot"></span>Destek Ekibi Alımları Açık!</h3>
+<ul><li>Aktif olmak</li><li>Sorumluluk sahibi</li><li>İletişimi kuvvetli</li><li>Discord’a hâkim</li></ul>
+<a class="btn" href="https://discord.gg/PNDkcYVYKs" target="_blank" rel="noopener">Discord’dan Başvur</a>
+</div></div></section>
+</main>
 
-<section id="features">
-    <h2 class="section-title">SUNUCU <span>ÖZELLİKLERİ</span></h2>
-
-    <div class="cards">
-        <div class="card">
-            <div class="symbol">⚔️</div>
-            <h3>REKABETÇİ PVP</h3>
-            <p>Rakiplerine karşı mücadele et ve gücünü kanıtla!</p>
-        </div>
-
-        <div class="card">
-            <div class="symbol">👥</div>
-            <h3>OYUNCU TOPLULUĞU</h3>
-            <p>Yeni arkadaşlar edin ve topluluğumuzun bir parçası ol.</p>
-        </div>
-
-        <div class="card">
-            <div class="symbol">🎉</div>
-            <h3>ETKİNLİKLER</h3>
-            <p>Düzenlenen etkinliklere katıl, ödüller kazan.</p>
-        </div>
-
-        <div class="card">
-            <div class="symbol">🔄</div>
-            <h3>GÜNCELLEMELER</h3>
-            <p>Gelişen sistemler ve yeni içeriklerle maceraya devam et.</p>
-        </div>
-    </div>
-</section>
-
-<section class="community" id="community">
-    <h2 class="section-title">ABSYX <span>TOPLULUĞU</span></h2>
-
-    <div class="card">
-        <h3>BİZİMLE BİRLEŞ!</h3>
-        <p>
-            ・Yeni oyuncularla tanış<br>
-            ・Sunucu gelişmelerini takip et<br>
-            ・Etkinliklerden haberdar ol<br>
-            ・Destek ekibimizle iletişime geç
-        </p>
-        <br>
-        <p>ABSYX ailesinin bir parçası ol!</p>
-    </div>
-</section>
-
-<section id="team">
-    <h2 class="section-title">YÖNETİM <span>EKİBİ</span></h2>
-
-    <div class="cards">
-        <div class="card team-card">
-            <img src="media/member_placeholder.webp" alt="Kurucu">
-            <div class="rank">[KURUCU]</div>
-            <h3>xseaiprox123</h3>
-            <p>ABSYX NETWORK Kurucusu</p>
-        </div>
-
-        <div class="card team-card">
-            <img src="media/member_placeholder.webp" alt="Kurucu">
-            <div class="rank">[KURUCU]</div>
-            <h3>xemirprox1</h3>
-            <p>ABSYX NETWORK Kurucusu</p>
-        </div>
-
-        <div class="card team-card">
-            <img src="media/member_placeholder.webp" alt="Destek Ekibi">
-            <div class="rank">[ALIM AÇIK]</div>
-            <h3>DESTEK EKİBİ</h3>
-            <p>Destek ekibimize katılmak ister misin?<br>Başvurular devam ediyor!</p>
-        </div>
-    </div>
-</section>
-
-<section class="join" id="join">
-    <h2 class="section-title">SUNUCUYA NASIL <span>KATILIRSIN?</span></h2>
-
-    <div class="join-box">
-        <h3>JAVA EDITION</h3>
-        <p>IP: <strong>dismissed-affirmative.tun.ply.gg</strong></p>
-        <p>Sürüm: <strong>1.21.4 - 1.26.2</strong></p>
-
-        <button class="ip-button" onclick="copyIP()">
-            IP'Yİ KOPYALA
-        </button>
-    </div>
-</section>
-
-<footer>
-    © 2026 <span>ABSYX NETWORK</span> - Tüm hakları saklıdır.
-</footer>
+<footer><div class="wrap">© 2026 abysxs · Minecraft, Mojang AB’nin tescilli markasıdır; sunucumuzla bağlantılı değildir.</div></footer>
 
 <script>
-function copyIP() {
-    const ip = "dismissed-affirmative.tun.ply.gg";
-
-    navigator.clipboard.writeText(ip).then(() => {
-        document.getElementById("copyText").textContent = "IP KOPYALANDI!";
-    }).catch(() => {
-        document.getElementById("copyText").textContent =
-            "IP: " + ip;
-    });
-}
+document.getElementById("cp").addEventListener("click",function(){
+  var b=this,t=document.getElementById("ipt").textContent;
+  function ok(){b.textContent="Kopyalandı ✓";setTimeout(function(){b.textContent="Kopyala"},1800)}
+  try{navigator.clipboard.writeText(t).then(ok,ok)}catch(e){ok()}
+});
 </script>
-
 </body>
 </html>
